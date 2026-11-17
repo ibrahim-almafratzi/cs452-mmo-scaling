@@ -95,9 +95,14 @@ fault and not the bots'.
 | [results/](results/) | The measurements (one stopwatch file per server) and the plots. |
 | [docs/](docs/) | The proposal and the midterm report. |
 
-These folders get created when you run things and are not saved in the repository:
+These folders get created when you run things and are not saved in the code:
 `jars/` (downloaded servers), `servers/` (worlds), `logs/` (what each program printed),
 `data/` (WoW data).
+
+**Downloads:** the exact server programs we tested with and the WoW data are also attached
+to the [v0.1-midterm release](https://github.com/ibrahim-almafratzi/cs452-mmo-scaling/releases/tag/v0.1-midterm),
+as a backup. You don't need to grab them by hand: `setup/download.sh` and `tools/wowah.py`
+download from the official sites and fall back to these copies if a site is gone.
 
 ## Try it on your own computer
 

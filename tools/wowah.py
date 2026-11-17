@@ -2,7 +2,8 @@
 
 The data (WoW Avatar History, Lee et al., MMSys 2011) records, every 10 minutes in 2008,
 which characters were online on one WoW realm and which zone each was in. The original
-download is offline; this uses the copy hosted by the Ibis project.
+download is offline; this uses the copy hosted by the Ibis project, and if that fails too,
+our backup in the repo's GitHub release (needs `gh auth login` while the repo is private).
 
 Writes to data/:
   online_counts.csv  players online at each 10-minute snapshot
@@ -12,11 +13,13 @@ and results/wowah_week.png, a plot of one week.
 Usage: python tools/wowah.py      (needs: pip install duckdb matplotlib)
 """
 import pathlib
+import subprocess
 import urllib.request
 
 import duckdb
 
 BASE = "https://storage.googleapis.com/ibis-examples/data/"
+BACKUP = ["gh", "release", "download", "v0.1-midterm", "-R", "ibrahim-almafratzi/cs452-mmo-scaling"]
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
@@ -26,7 +29,11 @@ def main():
     for name in ("wowah_data_raw.parquet", "wowah_zones_raw.parquet"):
         if not (DATA / name).exists():
             print(f"downloading {name}")
-            urllib.request.urlretrieve(BASE + name, DATA / name)
+            try:
+                urllib.request.urlretrieve(BASE + name, DATA / name)
+            except OSError:
+                print("  official copy failed, using our backup")
+                subprocess.run(BACKUP + ["-p", name, "-D", str(DATA)], check=True)
 
     db = duckdb.connect()
     db.execute(f"""create table s as
