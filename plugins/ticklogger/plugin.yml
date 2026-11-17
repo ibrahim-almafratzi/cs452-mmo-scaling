@@ -1,0 +1,6 @@
+name: TickLogger
+version: 1.0
+main: cs452.ticklogger.TickLogger
+api-version: '1.20'
+folia-supported: true
+description: Logs every tick time (or Folia region tick stats) to CSV for CS452 experiments

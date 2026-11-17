@@ -1,0 +1,13 @@
+# Downloaded or generated on each machine (see README)
+jars/
+servers/
+logs/
+data/
+bots/node_modules/
+.push.tgz
+
+# Old drafts and notes, kept locally only
+old/
+
+# Word lock files
+~$*

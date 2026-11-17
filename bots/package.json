@@ -1,0 +1,12 @@
+{
+  "name": "cs452-bots",
+  "private": true,
+  "description": "Mineflayer bots that join a Minecraft server and wander around",
+  "main": "wander.js",
+  "scripts": {
+    "wander": "node wander.js"
+  },
+  "dependencies": {
+    "mineflayer": "^4.23.0"
+  }
+}
