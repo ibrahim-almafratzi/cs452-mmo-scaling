@@ -10,7 +10,12 @@ Windows are grouped by players (bins of --bin), and per setup:
                 still keeps up 20 ticks/s), and
   smooth cap. = same, but for worst1 (no visible hitches either).
 
+With --steady (for runs that hold a fixed number of bots instead of ramping up), it prints
+one line per run instead: the median and worst1 over the windows where everyone had joined
+(at least 95% of the run's most players), skipping the first 10 s of that.
+
 Usage: python tools/compare.py --out plot.png "Paper=a/ticks-1.csv" "MultiPaper=b/ticks-1.csv,c/ticks-2.csv" "Folia=d/regions-1.csv"
+       python tools/compare.py --steady "Paper tier 1=a.csv" "Paper tier 3=b.csv"
 """
 import argparse
 import csv
@@ -84,12 +89,36 @@ def summarise(win, bin_size, budget=50.0):
     return rows, cap, smooth
 
 
+def steady(win):
+    """(players, windows, median, worst1) once everyone has joined. A run cut short by a
+    crash may have no such windows; then median and worst1 are None."""
+    top = max(p for p, _, _ in win.values())
+    full = [win[w] for w in sorted(win) if win[w][0] >= 0.95 * top]
+    if len(full) > 4:
+        full = full[2:]  # skip the first 10 s after the last join
+    if not full:
+        return top, 0, None, None
+    return top, len(full), st.median(m for _, m, _ in full), st.median(w for _, _, w in full)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="+", help='"Label=file1,file2"')
     ap.add_argument("--bin", type=int, default=25)
     ap.add_argument("--out", help="write a plot of median tick time vs players here")
+    ap.add_argument("--steady", action="store_true", help="one line per fixed-size run")
     a = ap.parse_args()
+
+    if a.steady:
+        print(f"{'run':<28} {'players':>7} {'windows':>7} {'median':>7} {'worst1%':>8}  (ms)")
+        for spec in a.runs:
+            label, files = spec.split("=", 1)
+            players, n, med, w1 = steady(load(files.split(",")))
+            if med is None:
+                print(f"{label:<28} {players:>7} {n:>7} {'-':>7} {'-':>8}  (no steady part, crashed?)")
+            else:
+                print(f"{label:<28} {players:>7} {n:>7} {med:>7.1f} {w1:>8.1f}")
+        return
 
     results = {}
     for spec in a.runs:

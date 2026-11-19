@@ -1,0 +1,44 @@
+[14:58:52 INFO]: UUID of player bot028 is 2eaf627e-b84d-31d9-b90c-f36c6830f3e2
+[14:58:54 INFO]: UUID of player bot037 is ef97e6df-9fc8-340c-b6f2-8e927dba1141
+[14:58:54 ERROR]: --- DO NOT REPORT THIS TO MULTIPAPER - THIS IS NOT A BUG OR A CRASH  - MultiPaper-1.20.1-60 (MC: 1.20.1) ---
+[14:58:54 ERROR]: The server has not responded for 10 seconds! Creating thread dump
+[14:58:54 ERROR]: ------------------------------
+[14:58:54 ERROR]: Server thread dump (Look for plugins here before reporting to MultiPaper!):
+[14:58:54 ERROR]: [ChunkTaskScheduler] Chunk wait task info below: 
+[14:58:54 ERROR]: [ChunkTaskScheduler] Chunk wait: [( -1,0) in 'world']
+[14:58:54 ERROR]: [ChunkTaskScheduler] Chunk holder: NewChunkHolder{world=world, chunkX=-1, chunkZ=0, entityChunkFromDisk=false, lastChunkCompletion={chunk_class=null,status=null}, currentGenStatus=null, requestedGenStatus=minecraft:full, generationTask=ChunkProgressionTask{class: io.papermc.paper.chunk.system.scheduling.ChunkLoadTask, for world: world, chunk: (-1,0), hashcode: 735800025, priority: COMPLETING, status: minecraft:empty, scheduled: true}, generationTaskStatus=minecraft:empty, priority=BLOCKING, priorityLocked=false, neighbourRequestedPriority=IDLE, effective_priority=BLOCKING, oldTicketLevel=33, currentTicketLevel=33, totalNeighboursUsingThisChunk=1, fullNeighbourChunksLoadedBitset=8576, chunkStatusRaw=0, currentChunkStatus=INACCESSIBLE, pendingChunkStatus=INACCESSIBLE, is_unload_safe=ticket_level, killed=false}
+[14:58:54 ERROR]: Handling packet for connection: net.minecraft.server.network.LoginListener@6e974cdd
+[14:58:54 ERROR]: ------------------------------
+[14:58:54 ERROR]: Current Thread: Server thread
+[14:58:54 ERROR]: 	PID: 35 | Suspended: false | Native: false | State: TIMED_WAITING
+[14:58:54 ERROR]: 	Stack:
+[14:58:54 ERROR]: 		java.base@17.0.8.1/jdk.internal.misc.Unsafe.park(Native Method)
+[14:58:54 ERROR]: 		java.base@17.0.8.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+[14:58:54 ERROR]: 		net.minecraft.util.thread.BlockableEventLoop.waitForTasks(BlockableEventLoop.java:149)
+[14:58:54 ERROR]: 		net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:138)
+[14:58:54 ERROR]: 		net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:304)
+[14:58:54 ERROR]: 		net.minecraft.world.level.chunk.ChunkSource.getChunk(ChunkSource.java:12)
+[14:58:54 ERROR]: 		io.papermc.paper.util.CollisionUtil.getCollisionsForBlocksOrWorldBorder(CollisionUtil.java:483)
+[14:58:54 ERROR]: 		net.minecraft.world.level.CollisionGetter.noCollision(CollisionGetter.java:40)
+[14:58:54 ERROR]: 		net.minecraft.server.level.ServerPlayer.fudgeSpawnLocation(ServerPlayer.java:522)
+[14:58:54 ERROR]: 		net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:247)
+[14:58:54 ERROR]: 		net.minecraft.server.network.ServerLoginPacketListenerImpl.placeNewPlayer(ServerLoginPacketListenerImpl.java:202)
+[14:58:54 ERROR]: 		net.minecraft.server.network.ServerLoginPacketListenerImpl.handleAcceptedLogin(ServerLoginPacketListenerImpl.java:183)
+[14:58:54 ERROR]: 		net.minecraft.server.network.ServerLoginPacketListenerImpl.tick(ServerLoginPacketListenerImpl.java:85)
+[14:58:54 ERROR]: 		net.minecraft.network.Connection.tick(Connection.java:613)
+[14:58:54 ERROR]: 		net.minecraft.server.network.ServerConnectionListener.tick(ServerConnectionListener.java:234)
+[14:58:54 ERROR]: 		net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1681)
+[14:58:54 ERROR]: 		net.minecraft.server.dedicated.DedicatedServer.tickChildren(DedicatedServer.java:490)
+[14:58:54 ERROR]: 		net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1477)
+[14:58:54 ERROR]: 		net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1248)
+[14:58:54 ERROR]: 		net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:328)
+[14:58:54 ERROR]: 		net.minecraft.server.MinecraftServer$$Lambda$4843/0x0000018891aff790.run(Unknown Source)
+[14:58:54 ERROR]: 		java.base@17.0.8.1/java.lang.Thread.run(Thread.java:833)
+[14:58:54 ERROR]: ------------------------------
+[14:58:54 ERROR]: --- DO NOT REPORT THIS TO MULTIPAPER - THIS IS NOT A BUG OR A CRASH ---
+[14:58:54 ERROR]: ------------------------------
+[14:58:55 WARN]: [spark] Timed out waiting for world statistics
+[14:58:55 INFO]: UUID of player bot038 is 18b9698d-2cad-32e4-999e-867f1c24c521
+[14:58:55 INFO]: UUID of player bot040 is b475152a-6a34-3065-bf8f-cb2bbc6280a1
+[14:58:56 INFO]: UUID of player bot041 is 8326df26-85c0-3b0e-8ffc-aa5097149b87
+[14:58:56 INFO]: UUID of player bot043 is cabf9786-acb7-37e7-84b0-222e98ecbf41

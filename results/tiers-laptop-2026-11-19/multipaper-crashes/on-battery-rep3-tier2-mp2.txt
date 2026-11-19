@@ -1,0 +1,44 @@
+[15:25:56 INFO]: UUID of player warmup001 is c0e9d45c-80de-3a17-9860-0586206d5022
+[15:25:57 INFO]: UUID of player warmup002 is c43f4efc-d1c8-332c-8a48-f562f5d15aac
+[15:26:06 ERROR]: --- DO NOT REPORT THIS TO MULTIPAPER - THIS IS NOT A BUG OR A CRASH  - MultiPaper-1.20.1-60 (MC: 1.20.1) ---
+[15:26:06 ERROR]: The server has not responded for 10 seconds! Creating thread dump
+[15:26:06 ERROR]: ------------------------------
+[15:26:06 ERROR]: Server thread dump (Look for plugins here before reporting to MultiPaper!):
+[15:26:06 ERROR]: [ChunkTaskScheduler] Chunk wait task info below: 
+[15:26:06 ERROR]: [ChunkTaskScheduler] Chunk wait: [( 0,-1) in 'world']
+[15:26:06 ERROR]: [ChunkTaskScheduler] Chunk holder: NewChunkHolder{world=world, chunkX=0, chunkZ=-1, entityChunkFromDisk=false, lastChunkCompletion={chunk_class=net.minecraft.world.level.chunk.ProtoChunk,status=minecraft:initialize_light}, currentGenStatus=minecraft:initialize_light, requestedGenStatus=minecraft:full, generationTask=null, generationTaskStatus=null, priority=BLOCKING, priorityLocked=false, neighbourRequestedPriority=IDLE, effective_priority=BLOCKING, oldTicketLevel=33, currentTicketLevel=33, totalNeighboursUsingThisChunk=0, fullNeighbourChunksLoadedBitset=133120, chunkStatusRaw=0, currentChunkStatus=INACCESSIBLE, pendingChunkStatus=INACCESSIBLE, is_unload_safe=ticket_level, killed=false}
+[15:26:06 ERROR]: Handling packet for connection: net.minecraft.server.network.LoginListener@2d4bdc86
+[15:26:06 ERROR]: ------------------------------
+[15:26:06 ERROR]: Current Thread: Server thread
+[15:26:06 ERROR]: 	PID: 35 | Suspended: false | Native: false | State: TIMED_WAITING
+[15:26:06 ERROR]: 	Stack:
+[15:26:06 ERROR]: 		java.base@17.0.8.1/jdk.internal.misc.Unsafe.park(Native Method)
+[15:26:06 ERROR]: 		java.base@17.0.8.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+[15:26:06 ERROR]: 		net.minecraft.util.thread.BlockableEventLoop.waitForTasks(BlockableEventLoop.java:149)
+[15:26:06 ERROR]: 		net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:138)
+[15:26:06 ERROR]: 		net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:304)
+[15:26:06 ERROR]: 		net.minecraft.world.level.chunk.ChunkSource.getChunk(ChunkSource.java:12)
+[15:26:06 ERROR]: 		io.papermc.paper.util.CollisionUtil.getCollisionsForBlocksOrWorldBorder(CollisionUtil.java:483)
+[15:26:06 ERROR]: 		net.minecraft.world.level.CollisionGetter.noCollision(CollisionGetter.java:40)
+[15:26:06 ERROR]: 		net.minecraft.server.level.ServerPlayer.fudgeSpawnLocation(ServerPlayer.java:522)
+[15:26:06 ERROR]: 		net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:247)
+[15:26:06 ERROR]: 		net.minecraft.server.network.ServerLoginPacketListenerImpl.placeNewPlayer(ServerLoginPacketListenerImpl.java:202)
+[15:26:06 ERROR]: 		net.minecraft.server.network.ServerLoginPacketListenerImpl.handleAcceptedLogin(ServerLoginPacketListenerImpl.java:183)
+[15:26:06 ERROR]: 		net.minecraft.server.network.ServerLoginPacketListenerImpl.tick(ServerLoginPacketListenerImpl.java:85)
+[15:26:06 ERROR]: 		net.minecraft.network.Connection.tick(Connection.java:613)
+[15:26:06 ERROR]: 		net.minecraft.server.network.ServerConnectionListener.tick(ServerConnectionListener.java:234)
+[15:26:06 ERROR]: 		net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1681)
+[15:26:06 ERROR]: 		net.minecraft.server.dedicated.DedicatedServer.tickChildren(DedicatedServer.java:490)
+[15:26:06 ERROR]: 		net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1477)
+[15:26:06 ERROR]: 		net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1248)
+[15:26:06 ERROR]: 		net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:328)
+[15:26:06 ERROR]: 		net.minecraft.server.MinecraftServer$$Lambda$4841/0x000001e901b03cc0.run(Unknown Source)
+[15:26:06 ERROR]: 		java.base@17.0.8.1/java.lang.Thread.run(Thread.java:833)
+[15:26:06 ERROR]: ------------------------------
+[15:26:06 ERROR]: --- DO NOT REPORT THIS TO MULTIPAPER - THIS IS NOT A BUG OR A CRASH ---
+[15:26:06 ERROR]: ------------------------------
+[15:26:07 INFO]: warmup001 joined the game
+[15:26:07 INFO]: warmup001[/[0:0:0:0:0:0:0:1]:55115] logged in with entity id 0 at ([world]0.5, -60.0, 0.5)
+[15:26:07 WARN]: Can't keep up! Is the server overloaded? Running 10928ms or 218 ticks behind
+[15:26:07 INFO]: warmup002 joined the game
+[15:26:07 INFO]: warmup002[/[0:0:0:0:0:0:0:1]:55122] logged in with entity id 1 at ([world]0.5, -60.0, 0.5)

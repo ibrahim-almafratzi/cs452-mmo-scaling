@@ -1,0 +1,13 @@
+run                          players windows  median  worst1%  (ms)
+paper tier 1                      50      10     5.5      8.8
+paper tier 2                      50      10    11.4     23.8
+paper tier 3                      50      10    17.9     35.6
+folia tier 1                      50      10     5.3      8.0
+folia tier 2                      50      10    13.5     21.6
+folia tier 3                      50      10    22.3     38.9
+multipaper tier 1                 50       8     6.2     11.3
+multipaper tier 2                 50       1     8.6    489.5
+multipaper tier 3                 50       7    11.5    146.4
+shards tier 1                     50      10     5.5     25.5
+shards tier 2                     50      10    11.3     71.0
+shards tier 3                     50       9    13.5     97.8

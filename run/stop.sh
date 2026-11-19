@@ -19,5 +19,7 @@ for f in $(ls "$LOGS"/*.pid 2>/dev/null | grep -vE "mp-master|velocity") "$LOGS"
   pid=$(cat "$f")
   for _ in $(seq 1 30); do kill -0 "$pid" 2>/dev/null || break; sleep 1; done
   kill "$pid" 2>/dev/null && echo "killed $(basename "$f" .pid)" || echo "stopped $(basename "$f" .pid)"
+  # Wait until it is really gone: on Windows its files stay locked for a moment after.
+  for _ in $(seq 1 15); do kill -0 "$pid" 2>/dev/null || break; sleep 1; done
   rm -f "$f"
 done

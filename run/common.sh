@@ -51,4 +51,6 @@ install_ticklogger() { # install_ticklogger <dir>
   cp "$ROOT/plugins/dist/ticklogger.jar" "$1/plugins/"
 }
 
-JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -XX:+UseG1GC -Dcom.mojang.eula.agree=true"
+# terminal.jline=false: servers run in the background with no console, and on Windows the
+# console library (jansi) can crash the whole server when it has none.
+JAVA_OPTS="-Xms$HEAP -Xmx$HEAP -XX:+UseG1GC -Dcom.mojang.eula.agree=true -Dterminal.jline=false -Dterminal.ansi=false"

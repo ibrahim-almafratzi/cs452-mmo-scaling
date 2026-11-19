@@ -51,6 +51,40 @@ These are early numbers from older computers. The final tests will use faster on
 
 The full write-ups are in [docs/](docs/): the [proposal](docs/proposal.docx) and the [midterm report](docs/midterm-report.docx).
 
+### Player tiers (first test, on a laptop)
+
+Real players don't all cost the server the same, so bots now come in three tiers:
+
+- **Tier 1, AFK:** joins and stands still.
+- **Tier 2, explored chunks:** walks around an area the server has already loaded (flat world).
+- **Tier 3, unexplored chunks:** each bot picks its own direction and keeps walking into brand-new land (flat world).
+
+We ran 50 bots of one tier at a time on every setup, held them for 75 seconds, and did the
+whole thing several times. This was on one laptop (servers and bots sharing 6 CPU cores),
+so only compare these numbers with each other, not with the CloudLab ones.
+
+![Tick time per tier](results/tiers-laptop-2026-11-19/tiers.png)
+
+| Setup | Tier 1 | Tier 2 | Tier 3 |
+|---|---|---|---|
+| Paper | 5.2 ms | 11.8 ms | 18.2 ms |
+| Folia | 5.4 ms | 15.1 ms | 22.8 ms |
+| MultiPaper, 2 servers | 6.6 ms | **crashed every time** | 10.4 ms (but hitches up to 208 ms) |
+| Shards, 2 copies | 5.8 ms | 11.3 ms | 13.7 ms |
+
+(Median tick time, average of 2 repeats. Lower is better; 50 ms is the lag line.)
+
+What this means:
+
+1. **The tiers really do cost different amounts.** On a single server, walking around costs about twice as much as standing still, and exploring new land about three and a half times as much. Counting players is not enough; what they do matters.
+2. **Exploring hurts one server the most.** Splitting the same 50 explorers over two copies or two MultiPaper servers kept the median well below a single server's.
+3. **MultiPaper broke when players moved around a shared area.** In every tier-2 run, and in one of the tier-3 runs, one of its two servers crashed with an error in the part that passes map pieces between servers ("Missing chunkholder", "ProtoChunkExtension cannot be cast"), and its players were kicked. Copies never had this problem. Excerpts are in [results/tiers-laptop-2026-11-19/multipaper-crashes/](results/tiers-laptop-2026-11-19/multipaper-crashes/).
+4. **Folia still did all the work on one thread, even with tier 3.** In a 5-minute run the bots got about 1,300 blocks apart, but Folia kept one region the whole time. Every bot started at the same spawn and left a trail of loaded land behind it, so all the trails stay connected. To test Folia fairly, bots must *start* in different places.
+
+A third repeat ran after the laptop was unplugged. On battery, Windows slows the CPU down,
+so its numbers are higher and noisier. It is kept in `on-battery-rep3/` but left out of the
+averages.
+
 ## How a test works
 
 ```
@@ -89,9 +123,9 @@ fault and not the bots'.
 |---|---|
 | [setup/](setup/) | Getting ready. `download.sh` downloads the 5 server programs (always the exact same versions). `node-setup.sh` prepares a CloudLab computer and blocks strangers from joining. |
 | [run/](run/) | Starting and stopping. **`start.sh`** starts a whole setup with one command, **`stop.sh`** saves and stops it. The rest are helpers `start.sh` uses. `common.sh` holds the rules every server follows (flat world, same seed, no accounts needed). |
-| [bots/](bots/) | The fake players. `wander.js` makes bots join and walk around. `swarm.js` runs hundreds of them by splitting them into groups of 50, because one group can only use one CPU core. |
+| [bots/](bots/) | The fake players. `wander.js` makes bots join and act like one tier (`--tier 1`, `2` or `3`). `swarm.js` runs hundreds of them by splitting them into groups of 50, because one group can only use one CPU core. |
 | [plugins/](plugins/) | Gadgets that run inside the servers. **TickLogger** is the stopwatch. **ShardRouter** is the doorman for the copies setup: it decides which copy each player goes to, and can add or remove copies while people play without kicking anyone. Ready-to-use versions are in `plugins/dist/`. |
-| [tools/](tools/) | Things you run from your laptop. `cloudlab.sh` starts a setup across several CloudLab computers. `push.sh` copies the code to them. `compare.py` compares setups and draws the plot. `rcon.py` sends a command to a running server. `wowah.py` downloads the WoW player data. |
+| [tools/](tools/) | Things you run from your laptop. `cloudlab.sh` starts a setup across several CloudLab computers. `push.sh` copies the code to them. `compare.py` compares setups and draws the plot. `tier-test.sh` runs every tier on every setup in a row, and `tier-summary.py` combines repeated runs. `rcon.py` sends a command to a running server. `wowah.py` downloads the WoW player data. |
 | [results/](results/) | The measurements (one stopwatch file per server) and the plots. |
 | [docs/](docs/) | The proposal and the midterm report. |
 
@@ -125,6 +159,14 @@ The stopwatch files appear in `servers/<name>/plugins/TickLogger/`. To compare r
 python tools/compare.py --out plot.png "Paper=servers/paper/plugins/TickLogger/ticks-123.csv"
 ```
 
+To run the player-tier test (all tiers on all setups, then a summary). Keep the laptop
+plugged in, or Windows slows the CPU down:
+
+```bash
+EULA=true HEAP=1536M ./tools/tier-test.sh 50 75 results/my-tiers/rep1   # 50 bots, 75 seconds each
+python tools/tier-summary.py results/my-tiers --out results/my-tiers/tiers.png
+```
+
 Your laptop is fine for trying things out, but not for real numbers: the bots and the server
 fight over the same CPU.
 
@@ -152,13 +194,15 @@ fight over the same CPU.
 - **The first big test "failed" at 190 players**, but it was the bot program that was overloaded, not the server. That's why `swarm.js` splits bots into groups.
 - Bots got kicked for joining too fast from one address, got stuck in water, and got kicked for "flying" when they jumped. Fixed with server settings and a flat world.
 - **Folia ignores remote commands**, so the stopwatch reads Folia's own per-region reports instead. When there are several servers or regions, we always count the **slowest** one, because that's where players feel the lag.
+- **On Windows, servers running in the background could crash** in their console code (they have no console window). The scripts now switch that code off.
+- **An unplugged laptop gives slower, noisier results**, because Windows slows the CPU down on battery.
 
 ## Next steps
 
 ### Player tiers
 
-Right now every bot does the same thing. Real players don't: some stand still, some walk
-around, some explore. Each costs the server a different amount. We'll give bots three tiers:
+The three tiers work and have been tried on every setup on a laptop (see results above).
+Why each one costs the server what it does:
 
 | Tier | What the bot does | Why it costs the server |
 |---|---|---|
@@ -166,16 +210,14 @@ around, some explore. Each costs the server a different amount. We'll give bots 
 | **Tier 2: walks in explored chunks** | Walks around inside an area that is already loaded (flat world). | The server has to track the movement and tell nearby players, but never loads new parts of the map. |
 | **Tier 3: walks off into new chunks** | Each bot picks its own direction and keeps walking into unexplored land (flat world). | The server has to create, load, save and send brand new map pieces all the time. Bots also end up far apart from each other. |
 
-The plan:
+Still to do:
 
-1. Add a `--tier 1|2|3` option to the bots.
-2. Measure each tier on its own: how many players of that tier one server can hold before lagging.
-3. Use the WoW data to pick a realistic mix (for example, a player standing in a city for a long time is tier 1 or 2, a player moving between zones is tier 3).
-4. Run that mix on all four setups.
+1. ~~Add a `--tier 1|2|3` option to the bots.~~ Done.
+2. Rerun the tier test on CloudLab, with bots on their own computer, and find how many players of each tier one server can hold before lagging.
+3. Let bots **start** in different places (not all at spawn), so Folia and MultiPaper get a fair chance to split the map.
+4. Use the WoW data to pick a realistic mix (for example, a player standing in a city for a long time is tier 1 or 2, a player moving between zones is tier 3), and run that mix on all four setups.
 5. Teach the autoscaler (below) to count load by tier, not just by number of players.
-
-Tier 3 is also interesting on its own: because the bots spread out, it's the case where
-Folia and MultiPaper should finally be able to split the work.
+6. Find out whether MultiPaper's crashes also happen on Linux (CloudLab), or only on the laptop.
 
 ### Everything else
 

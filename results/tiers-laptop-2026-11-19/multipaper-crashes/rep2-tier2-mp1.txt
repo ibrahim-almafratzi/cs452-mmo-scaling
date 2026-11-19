@@ -1,0 +1,44 @@
+[14:55:50 ERROR]: [ChunkFullTask] Expected poi chunk to be loaded with chunk for task ChunkProgressionTask{class: io.papermc.paper.chunk.system.scheduling.ChunkFullTask, for world: world, chunk: (2,-2), hashcode: 864831560, priority: COMPLETING, status: minecraft:full, scheduled: true}
+[14:55:50 WARN]: [EntityUpdateNBTPacket] Tried to create an entity from nbt, but the entities for that chunk aren't loaded: EntitySlime['Slime'/8245, uuid='046af39d-0f84-4f52-9318-b8b58d2b3bbe', l='ServerLevel[world]', x=49.50, y=-60.00, z=-5.49, cpos=[3, -1], tl=1, v=false]
+[14:55:50 WARN]: [NewChunkHolder] Holder for (0,-4) is null while updating full status for (2,-2)
+[14:55:51 ERROR]: [ChunkTaskScheduler] Chunk system error at chunk (4,-18), holder: NewChunkHolder{world=world, chunkX=4, chunkZ=-18, entityChunkFromDisk=false, lastChunkCompletion={chunk_class=net.minecraft.world.level.chunk.ProtoChunk,status=minecraft:structure_starts}, currentGenStatus=minecraft:structure_starts, requestedGenStatus=null, generationTask=null, generationTaskStatus=null, priority=NORMAL, priorityLocked=false, neighbourRequestedPriority=IDLE, effective_priority=NORMAL, oldTicketLevel=44, currentTicketLevel=44, totalNeighboursUsingThisChunk=0, fullNeighbourChunksLoadedBitset=0, chunkStatusRaw=0, currentChunkStatus=INACCESSIBLE, pendingChunkStatus=INACCESSIBLE, is_unload_safe=ticket_level, killed=false}, exception:
+java.lang.Throwable: java.lang.IllegalStateException: Missing chunkholder when required
+	at io.papermc.paper.chunk.system.scheduling.ChunkTaskScheduler.unrecoverableChunkSystemFailure(ChunkTaskScheduler.java:276) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkProgressionTask.complete(ChunkProgressionTask.java:77) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkUpgradeGenericStatusTask.run(ChunkUpgradeGenericStatusTask.java:152) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at ca.spottedleaf.concurrentutil.executor.standard.PrioritisedThreadedTaskQueue$PrioritisedTask.executeInternal(PrioritisedThreadedTaskQueue.java:351) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at ca.spottedleaf.concurrentutil.executor.standard.PrioritisedThreadedTaskQueue.executeTask(PrioritisedThreadedTaskQueue.java:118) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at ca.spottedleaf.concurrentutil.executor.standard.PrioritisedThreadPool$PrioritisedThread.pollTasks(PrioritisedThreadPool.java:274) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at ca.spottedleaf.concurrentutil.executor.standard.PrioritisedQueueExecutorThread.run(PrioritisedQueueExecutorThread.java:50) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+Caused by: java.lang.IllegalStateException: Missing chunkholder when required
+	at io.papermc.paper.chunk.system.scheduling.ChunkTaskScheduler.checkNeighbour(ChunkTaskScheduler.java:725) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkTaskScheduler.schedule(ChunkTaskScheduler.java:665) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkTaskScheduler.schedule(ChunkTaskScheduler.java:598) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.NewChunkHolder.scheduleNeighbours(NewChunkHolder.java:1701) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.NewChunkHolder.onChunkGenComplete(NewChunkHolder.java:1690) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.NewChunkHolder.lambda$setGenerationTask$6(NewChunkHolder.java:1767) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkProgressionTask.complete0(ChunkProgressionTask.java:95) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkProgressionTask.complete(ChunkProgressionTask.java:75) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	... 5 more
+[14:55:52 ERROR]: Encountered an unexpected exception
+net.minecraft.ReportedException: Exception ticking world
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1668) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.dedicated.DedicatedServer.tickChildren(DedicatedServer.java:490) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1477) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1248) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:328) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at java.lang.Thread.run(Thread.java:833) ~[?:?]
+Caused by: java.lang.NullPointerException: Cannot invoke "io.papermc.paper.chunk.system.scheduling.NewChunkHolder.setNeighbourFullLoaded(int, int)" because "holder" is null
+	at io.papermc.paper.chunk.system.scheduling.NewChunkHolder.onFullChunkLoadChange(NewChunkHolder.java:1272) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.NewChunkHolder.handleFullStatusChange(NewChunkHolder.java:1380) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkHolderManager.processPendingFullUpdate(ChunkHolderManager.java:1446) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkHolderManager.processTicketUpdates(ChunkHolderManager.java:1430) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkHolderManager.processTicketUpdates(ChunkHolderManager.java:1383) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkHolderManager.tick(ChunkHolderManager.java:784) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.level.DistanceManager.purgeStaleTickets(DistanceManager.java:63) ~[?:?]
+	at net.minecraft.server.level.ServerChunkCache.tick(ServerChunkCache.java:496) ~[?:?]
+	at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:861) ~[?:?]
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1649) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	... 5 more
+[14:55:52 ERROR]: 	Cause of unexpected exception was
+java.lang.NullPointerException: Cannot invoke "io.papermc.paper.chunk.system.scheduling.NewChunkHolder.setNeighbourFullLoaded(int, int)" because "holder" is null

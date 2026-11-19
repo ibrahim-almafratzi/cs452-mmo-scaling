@@ -1,0 +1,2 @@
+run                          players windows  median  worst1%  (ms)
+folia tier 3                      50      38    40.2     67.2

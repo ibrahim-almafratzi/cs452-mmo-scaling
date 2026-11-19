@@ -1,10 +1,15 @@
-// Joins N bots to a server; each walks toward random points around a center.
+// Joins N bots to a server and makes them act like one tier of player.
 // Movement is plain key presses (no pathfinding) so one machine can run many bots.
 //
-// Usage: node wander.js [--host localhost] [--port 25565] [--count 20]
+// Usage: node wander.js [--host localhost] [--port 25565] [--count 20] [--tier 2]
 //                       [--spread 32] [--center x,z] [--prefix bot] [--join-delay 300]
 //                       [--duration seconds]   (default: run until stopped)
 //                       [--shards N] [--first 1]
+//   --tier    1: AFK, joins and stands still.
+//             2: walks to random points within --spread blocks of the center, an area the
+//                server has already loaded (default).
+//             3: picks its own direction and keeps walking straight, always into new,
+//                unexplored chunks.
 //   --first   number of the first bot (bots are named <prefix><number>); swarm.js uses it
 //             to give each process its own range of names.
 //   --shards  static sharding behind Velocity: bot i asks for shard ((i-1) mod N)+1 by
@@ -30,6 +35,7 @@ const JOIN_DELAY = Number(args['join-delay'] || 300)
 const CENTER = args.center ? args.center.split(',').map(Number) : null
 const SHARDS = Number(args.shards || 0)
 const FIRST = Number(args.first || 1)
+const TIER = Number(args.tier || 2)
 
 let online = 0
 
@@ -42,11 +48,18 @@ function startBot (i) {
 
   bot.once('spawn', () => {
     online++
+    if (TIER === 1) return // AFK: stay where we spawned
+
     const [cx, cz] = CENTER || [bot.entity.position.x, bot.entity.position.z]
+    const heading = Math.random() * 2 * Math.PI // tier 3: this bot's own direction
     const pickTarget = () => {
-      const target = { x: cx + (Math.random() * 2 - 1) * SPREAD, z: cz + (Math.random() * 2 - 1) * SPREAD }
-      const p = bot.entity.position
-      bot.look(Math.atan2(-(target.x - p.x), -(target.z - p.z)), 0, true)
+      if (TIER === 3) {
+        bot.look(heading, 0, true) // always the same way, so always new land ahead
+      } else {
+        const target = { x: cx + (Math.random() * 2 - 1) * SPREAD, z: cz + (Math.random() * 2 - 1) * SPREAD }
+        const p = bot.entity.position
+        bot.look(Math.atan2(-(target.x - p.x), -(target.z - p.z)), 0, true)
+      }
       bot.setControlState('forward', true)
     }
     pickTarget()
@@ -74,7 +87,7 @@ function startBot (i) {
 // One bot failing must not take down the others.
 process.on('uncaughtException', (err) => console.log(`uncaught: ${err.message}`))
 
-console.log(`Joining ${COUNT} bots to ${HOST}:${PORT} (spread ${SPREAD} blocks)`)
+console.log(`Joining ${COUNT} tier-${TIER} bots to ${HOST}:${PORT}` + (TIER === 2 ? ` (spread ${SPREAD} blocks)` : ''))
 for (let k = 1; k <= COUNT; k++) setTimeout(() => startBot(FIRST + k - 1), k * JOIN_DELAY)
 setInterval(() => console.log(`${new Date().toLocaleTimeString()}  online: ${online}/${COUNT}`), 10000)
 if (args.duration) setTimeout(() => process.exit(0), Number(args.duration) * 1000)
