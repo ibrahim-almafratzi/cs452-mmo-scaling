@@ -1,6 +1,8 @@
 // Runs many bots by splitting them over several wander.js processes. One Node process uses
-// a single core for its main loop, and at ~150-200 bots that core saturates: bots fall
-// behind and time out, which looks like server lag but is not. So: --per-process bots each.
+// a single core for its main loop, and when that core saturates, bots fall behind and time
+// out, which looks like server lag but is not. On our CloudLab nodes that took ~150-200
+// standing bots; 50 walking bots already kept one process 80-95% busy on a 2.1 GHz VM core.
+// So: --per-process bots each, and check the busiest process (tools/monitor.py).
 //
 // Usage: node swarm.js --count 600 [--per-process 50] [--join-delay 500] [wander.js options]
 //   --join-delay is the gap between joins across the whole swarm (so the ramp rate stays
