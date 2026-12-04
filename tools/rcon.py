@@ -1,9 +1,11 @@
 """Send console commands to a Minecraft server over RCON.
 
-Usage: python tools/rcon.py [--host 127.0.0.1] [--port 35565] [--password cs452] <command...>
+Usage: python tools/rcon.py [--host 127.0.0.1] [--port 35565] [--password <p>] <command...>
+The password defaults to $RCON_PASSWORD, or cs452 if that is not set (same as run/common.sh).
 Example: python tools/rcon.py --port 35565 mspt
 """
 import argparse
+import os
 import re
 import socket
 import struct
@@ -49,7 +51,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=35565)
-    ap.add_argument("--password", default="cs452")
+    ap.add_argument("--password", default=os.environ.get("RCON_PASSWORD") or "cs452")
     ap.add_argument("command", nargs="+")
     a = ap.parse_args()
     r = Rcon(a.host, a.port, a.password)
