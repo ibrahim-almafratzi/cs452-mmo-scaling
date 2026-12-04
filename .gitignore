@@ -4,6 +4,7 @@ servers/
 logs/
 data/
 bots/node_modules/
+__pycache__/
 .push.tgz
 
 # Old drafts and notes, kept locally only
