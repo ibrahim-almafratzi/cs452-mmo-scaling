@@ -1,0 +1,25 @@
+[22:48:01 INFO]: bot045[/127.0.0.1:43038] logged in with entity id 230 at ([world]0.5, -60.0, 0.5)
+[22:48:02 INFO]: [PlayerCreatePacket] Adding player bot050 (e72b93ea-a382-3d33-8ee8-906b4732394c)
+[22:48:02 WARN]: [RequestEntityPacket] mp2 requested entity b852037c-126b-4186-9138-71ac654f1c5d, but that entity doesn't exist
+[22:48:13 INFO]: bot033 was slain by Slime
+[22:48:51 ERROR]: Encountered an unexpected exception
+java.lang.NullPointerException: Cannot invoke "net.minecraft.world.level.chunk.Chunk.pushChunkIntoLoadedMap()" because "chunk" is null
+	at io.papermc.paper.chunk.system.scheduling.NewChunkHolder.handleFullStatusChange(NewChunkHolder.java:1377) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkHolderManager.processPendingFullUpdate(ChunkHolderManager.java:1446) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkHolderManager.processTicketUpdates(ChunkHolderManager.java:1430) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at io.papermc.paper.chunk.system.scheduling.ChunkHolderManager.processTicketUpdates(ChunkHolderManager.java:1383) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.level.ServerChunkCache.runDistanceManagerUpdates(ServerChunkCache.java:437) ~[?:?]
+	at net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:943) ~[?:?]
+	at net.minecraft.server.level.ServerChunkCache.pollTask(ServerChunkCache.java:433) ~[?:?]
+	at net.minecraft.server.MinecraftServer.tickMidTickTasks(MinecraftServer.java:2865) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.MinecraftServer.executeMidTickTasks(MinecraftServer.java:2888) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:1400) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:1392) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:114) ~[?:?]
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1510) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1248) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:328) ~[multipaper-1.20.1.jar:MultiPaper-1.20.1-60]
+	at java.lang.Thread.run(Unknown Source) ~[?:?]
+[22:48:52 ERROR]: This crash report has been saved to: /data/ibrahim/scaling/servers/mp1/./crash-reports/crash-2026-11-30_22.48.52-server.txt
+[22:48:52 INFO]: Stopping server
+[22:48:52 INFO]: [TickLogger] Disabling TickLogger v1.0

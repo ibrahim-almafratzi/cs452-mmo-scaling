@@ -1,0 +1,4 @@
+Players one Paper server held before lag (median tick <= 50 ms), counted in groups of 25
+tier 1: 324 299 299  (runs 1, 2, 3)
+tier 2: 249 174 249  (runs 1, 2, 3)
+tier 3: 124 124 99  (runs 1, 2, 3)
