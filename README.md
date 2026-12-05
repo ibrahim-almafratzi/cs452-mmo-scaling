@@ -274,3 +274,7 @@ Still to do:
 - Player data: WoW Avatar History, Y.-T. Lee, K.-T. Chen, Y.-M. Cheng and C.-L. Lei, ACM MMSys 2011 (2008 part, copy hosted by the [Ibis project](https://ibis-project.org)).
 - Servers: [Paper, Folia and Velocity](https://papermc.io), [MultiPaper](https://github.com/MultiPaper/MultiPaper). Bots: [Mineflayer](https://github.com/PrismarineJS/mineflayer).
 - Computers: [CloudLab](https://www.cloudlab.us).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
